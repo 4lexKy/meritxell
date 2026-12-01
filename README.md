@@ -1,7 +1,7 @@
 [Versión 0.7.2]: #
 # meritxell - Bot de Telegram con utilidades y chat de ia
 
-Meritxell es un bot de telegram que permite el uso de varias herramientas útiles como geneadores qr, word to pdf, writter to pdf o un descargador de vídeos. Además es un chat de ia con conexión con la api de Ollama
+Meritxell es un bot de telegram que permite el uso de varias herramientas útiles como generadores qr, Word to pdf, Writter to pdf o un descargador de vídeos de youtube. Además es un chat de ia que usa modelos locales con conexión a la api de Ollama
 
 ---
 ## Estado del proyecto
@@ -9,13 +9,15 @@ Actualmente se encuentra en desarrollo. Se puede usar pero algunas herramientas 
 
 Terminado:
 - Generador de QRs
+- Descargador de videos de YouTube
 
 En desarrollo:
-- Descargador de videos de YT
-- Chat de i.a. con Ollama
+- Chat de I.A. con Ollama (funciona, en beta)
 
 Futuras herramientas:
 - Descargador vídeos m4s
+- Identificador de modelo de vehículo con la matrícula
+- Acortador de enlaces
 
 ### Ficheros
 - meritxell.api: fichero principal del programa
@@ -34,9 +36,8 @@ No requiere instalación
 ### Dependencias propias
 Sí, tiene dependencias de:
 - [**fecha**](https://github.com/4lexKy/aux_plus/blob/main/fecha) (herramienta propia)
-- [**downy**] (herramienta propia)
-- [**qr**] (herramienta propia)
-- [**pdfs**] (herramienta propia)
+- [**downyt**](https://github.com/4lexKy/downyt) (herramienta propia, se obtiene automáticamente)
+- [**pdfs**] (en desarrollo)
 ### Dependencias externas
 Sí, tiene dependencias de:
 - [Ollama](https://ollama.com/download)
@@ -45,28 +46,19 @@ Sí, tiene dependencias de:
 - sed (Debian/Ubuntu)
 - jq (Debian/Ubuntu)
 - base64 (Debian/Ubuntu)
+- qrencode (Debian/Ubuntu)
 
 ### Sistemas operativos compatibles
 Probado en:
 - Debian
 
 ---
-## Recomendación
-Para un uso mas ágil se puede crear una carpeta para script de forma que todos los que se añadan se puedan llamar desde la propia terminal como cualquier otro comando.
-
-Esto se puede conseguir añadiendo a ~/.bashrc la línea:
-
-```bash
-    export PATH=$PATH:/ruta/a/carpeta/con/scripts
-```
-
----
 ## Uso
 Antes de su uso de debe
 - Rellenar código con el número de cuenta del administrador y los usuarios
-- Satisfacer dependencias
-- Ejecutar en carpeta dedicada (se crearán archivos)
+- Satisfacer dependencias externas
 - Dar permisos de ejecución
+- Ejecutar en carpeta dedicada (se crearán archivos)
 
 Ahora se ejecuta de forma normal en una terminal
 ```bash
@@ -78,7 +70,7 @@ Para ejecutar en segundo plano se puede usar la herramienta [segundoPlano](https
     segundoPlano meritxell.api
 ```
 
-Una vez iniciado el bot, para configurar el menú de delegram se debe escribir "/comds" en el bot. Una vez esté el menú cargado se podrán consultar todos los comandos ahí.
+Una vez iniciado el bot, para configurar el menú de Telegram se debe escribir "/comds" en el bot. Una vez esté el menú cargado se podrán consultar todos los comandos ahí.
 
 ---
 ## Características
@@ -87,10 +79,23 @@ Una vez iniciado el bot, para configurar el menú de delegram se debe escribir "
 - Con los comandos se podrá cambiar el modelo con el que interactuar
 - Solo existe un contexto y se puede borrar cuando se desee
 
-### Descargador
-- Próximamente
+### Descargador de YouTube
+- Para ver el uso se puede usar el comando /yt
+- Para descargar un vídeo ```-> /yt urlYouTube```
+>1. Se descargará el vídeo y el audio
+>2. Se enviarán ambos al chat de Telegram
+>3. No se envían archivos de mas de 50MB (limitación de Telegram para los bots)
+>4. Al descargar un vídeo se eliminará el anterior del almacenamiento del servidor (evita mantener archivos basura)
 
-### Generador de qrs
+- Descarga alternativa /ytp urlYouTube
+>1. Descarga permanente en el servidor
+>2. Solo el administrador tiene permiso
+>3. Útil para facilitar la descarga de contenido
+>4. Se puede configurar la ruta de descarga en el archivo de  configuración: ```./lib/datos.sh```
+>5. Se descargan 4 versiones (audio + 1080pAV1 + 1080pMaxBitrate + MaxRes)
+
+
+### Generador de QRs
 - Se llama por el chat a /qr para ver las instrucciones
 - Se llama a "/qr textoParaConvertirEnQR" para generar el código
 
