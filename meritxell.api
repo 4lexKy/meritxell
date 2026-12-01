@@ -13,7 +13,7 @@
 #tengo en ollama desde mi bot de telegram.
 
 # Necesita instalar
-#     sudo apt install jq qrencode libreoffice git
+#     sudo apt install jq qrencode libreoffice git qrencode
 
 # VERSIONES
 #
