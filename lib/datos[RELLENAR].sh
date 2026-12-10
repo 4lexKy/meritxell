@@ -24,7 +24,7 @@ bitReset=0
 timeoutDeEscuchaTelegram=300
 
     #Model predeterminat: (descomentar el predeterminat)
-modelo=gemma3:270m              # 291 MB
+modelo=gemma3:270m              # 291 MB    # <- Rellenar con el modelo propio que se quiera
 # modelo=gemma3:1b                # 815 MB
 # modelo=gemma3:4b                # 3.3 GB
 # modelo=codegemma:2b             # 1.6 GB
@@ -42,32 +42,38 @@ colorAviso="\e[0;37;41m"
 
 
     #Definir rutas
-rutaContexto="./contexto"
-rutaImagenes=="./img"
-rutaTemp="./temp"
-rutaInterno="./interno"
-rutaDependencias="./.dependencias"
-rutaDescargaYoutube="~/Descargas/downyt"
+if [[ "$(dirname $0)" == "." ]] then
+    rutaTemp="$(pwd)/temp"
+else
+    rutaTemp="$(dirname $0)/temp"
+fi
+rutaContexto="${rutaTemp}/contexto"
+rutaDescargaYTtemporal="${rutaTemp}/downyt"
+rutaDescargaYTPermanente="~/Descargas/downyt" # <- MODIFICAR PARA ELEGIR CARPETA DE DESCARGAS DOWNYT
+rutaInterno="${rutaTemp}/interno"
+rutaImagenes="${rutaTemp}/img"
+rutaDependencias="$(dirname $0)/.dependencias"
     #Generar carpetas
-mkdir -p ${rutaContexto}
-mkdir -p ${rutaImagenes}
 mkdir -p ${rutaTemp}
+mkdir -p ${rutaContexto}
 mkdir -p ${rutaInterno}
+mkdir -p ${rutaImagenes}
 mkdir -p ${rutaDependencias}
-# mkdir -p ${rutaDescargaYoutube} -> No, se genera sola cuando se necesite
+# mkdir -p ${rutaDescargaYTPermanente} -> No, se genera sola cuando se necesite
+# mkdir -p ${rutaDescargaYTtemporal} -> No, se genera sola cuando se necesite
 
 #   DISTRIBUCION DE CARPETAS
-# desarrollo - Ficheros de pruebas
+# infoAcceso - Datos de usuarios y tokens
 # lib - Librerías y datos
 # temp - Contiene datos eliminables
 #   contexto - Chats de los usuarios
 #       ...
+#   docs - Documentos de los usuarios (aún no usada)
+#       ...
+#   downyt - Ficheros de los usuarios
+#       ...
 #   interno - No se toca, info de la configuración actual
 #       ...
 #   img - Imagenes de los usuarios
-#       ...
-#   downloads - Ficheros de los usuarios
-#       ...
-#   docs -Documentos de los usuarios
 #       ...
 #   temp.temp - última consulta al bot
