@@ -93,7 +93,7 @@
 # v1.7.9 -> 10.10.2026 Generador de QRs fet amb /qr
 # v1.7.x -> 10.10.2026 Pasat a funció case utils i qr
 # v1.8.0 -> 26.11.2026 Descargador de yt (downyt) funciona correctamente
-# v1.8.1 -> 10.12.2026 Reestucturación de carpetas, ajustes menores
+# v1.8.1 -> 10.12.2026 Reestucturación de carpetas, ajustes menores, variable admin renombrada
 version="v.1.8.1"  # v.versión.día.mejora
 #
 #
@@ -128,17 +128,8 @@ version="v.1.8.1"  # v.versión.día.mejora
 source ./lib/datos.sh
 # Configs
 source ./infoAcceso/infoAdmin
-# idAlex=... #Id del admin
-# botToken=bot...
-# idChatEstadisticas="..."
 
 source ./infoAcceso/infoUsuarios
-    #Generar listaB
-# echo "
-#     Personas:
-# idTelegram NombreUsuario
-# ...
-# " > ${rutaInterno}/listaB
 
     #FUNCIONES
 source ./lib/funcions.sh
@@ -297,7 +288,7 @@ for ((;;)); do
         enListaBlanca "$idAutor" "$chatOrigen"
         autorizado=$?
         #Si es de alguien conocido o Alex, entras
-        if [[  "$idAutor" == "$idAlex" || "$autorizado" == "1" ]]; then
+        if [[  "$idAutor" == "$idAdmin" || "$autorizado" == "1" ]]; then
             #Informamos
             fecha $colorLinux
             echo "Confirmado remitente: $nombre ($idAutor)"
@@ -316,7 +307,7 @@ for ((;;)); do
             #Switch de acción
             case "$texto" in
                 /comds)
-                    if [[  "$idAutor" == "$idAlex" ]]; then
+                    if [[  "$idAutor" == "$idAdmin" ]]; then
                         misComandos="{\"command\":\"help\",\"description\":\"¿Quí o que es Meritxell?\"}"
                         listaComandos=("models" "utils" "clear")
                         listaDescripciones=("Models disponibles" "Ferramentes útils" "Borra sessió")
@@ -540,7 +531,7 @@ for ((;;)); do
                         else
                             #Si el comando es /ytp solo se almacena
                             #Solo el admin puede usar este comando
-                            if [[  "$idAutor" == "$idAlex" ]]; then
+                            if [[  "$idAutor" == "$idAdmin" ]]; then
                                 #Solo descargamos
                                 $downytRuta -p "$rutaGuardado" -a   "$urlYT" #Solo audio
                                 $downytRuta -p "$rutaGuardado" -v a "$urlYT" #Vídeo 1080p-AV1
@@ -647,14 +638,14 @@ for ((;;)); do
                     respuestaIa=$(cat ${rutaTemp}/temp.temp)
                     ;;
                 /apagar)
-                    if [[  "$idAutor" == "$idAlex" ]]; then
+                    if [[  "$idAutor" == "$idAdmin" ]]; then
                         bitReset=1
                     else
                         respuestaIa="No tens permis per a executar el comandament $texto"
                     fi
                     ;;
                 /reiniciar)
-                    if [[  "$idAutor" == "$idAlex" ]]; then
+                    if [[  "$idAutor" == "$idAdmin" ]]; then
                         #Creamos nueva instancia (la anterior se autodestruirá)
                         segundoPlano ./meritxell.api
 
@@ -665,7 +656,7 @@ for ((;;)); do
                     fi
                     ;;
                 /reset)
-                    if [[  "$idAutor" == "$idAlex" ]]; then
+                    if [[  "$idAutor" == "$idAdmin" ]]; then
                         #Borramos todos los registros y archivos temporales
                         rm -rf ${rutaContexto} ${rutaImagenes} ${rutaInterno} ${rutaTemp}
 
