@@ -55,8 +55,11 @@ Probado en:
 ---
 ## Uso
 Antes de su uso de debe
-- Rellenar código con el número de cuenta del administrador y los usuarios
-- Satisfacer dependencias externas
+- Rellenar código con el número de cuenta del administrador (./infoAcceso)
+- Rellenar los usuarios permitidos (./infoAcceso/infoUsuarios)
+- Rellenar lineas marcadas en configuración (./lib/datos[RELLENAR].sh)
+- Corregir el nombre ./lib/datos[RELLENAR].sh -> ./lib/datos.sh
+- Satisfacer dependencias externas (primeras lineas de meritxell.api)
 - Dar permisos de ejecución
 - Ejecutar en carpeta dedicada (se crearán archivos)
 
