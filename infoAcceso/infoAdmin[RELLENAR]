@@ -1,0 +1,3 @@
+idAdmin=-1              # <- Sustituir con id del usuario administrador
+botToken=-1             # <- Sustituir con id del bot ( bot123...)
+idChatEstadisticas="-1" # <- Sustituir por el chat de estadísticas

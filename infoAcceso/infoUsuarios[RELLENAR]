@@ -1,0 +1,12 @@
+echo "
+    Personas:
+id1 nombre1  # <- Sustituir i rellenar
+id2 nombre2
+id3 nombre3
+id4 nombre4
+
+    Grupos:
+idGrupo1 grupoDeHistorial  # <- Sustituir i rellenar
+idGrupo2 grupoDeGrupo
+idGrupo3 grupoDeEstadísticas
+" > ${rutaInterno}/listaB

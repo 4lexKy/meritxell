@@ -5,7 +5,8 @@
 
 # Informaciónpersonal #
 .dependencias
-infoAcceso
+infoAcceso/infoAdmin
+infoAcceso/infoUsuarios
 lib/datos.sh
 #######################
 
