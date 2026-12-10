@@ -15,6 +15,15 @@
 # Necesita instalar
 #     sudo apt install jq qrencode libreoffice git qrencode
 
+#Instala dependencias downyt
+# ffmpeg ffprobe python3 nodejs
+# sudo apt install -y ffmpeg python3 nodejs curl
+# (
+#     command -v ffmpeg  || sudo apt install -y ffmpeg
+#     command -v python3 || sudo apt install -y python3
+#     (command -v nodejs  || command -v node ) || sudo apt install -y nodejs
+# ) >/dev/null 2>&1
+
 # VERSIONES
 #
 # v1.0.0 -> 07.03.2026 Funciona el chat.
@@ -84,7 +93,8 @@
 # v1.7.9 -> 10.10.2026 Generador de QRs fet amb /qr
 # v1.7.x -> 10.10.2026 Pasat a funció case utils i qr
 # v1.8.0 -> 26.11.2026 Descargador de yt (downyt) funciona correctamente
-version="v.1.8.0"  # v.versión.día.mejora
+# v1.8.1 -> 10.12.2026 Reestucturación de carpetas, ajustes menores
+version="v.1.8.1"  # v.versión.día.mejora
 #
 #
 # Posibles mejoras:
@@ -115,6 +125,8 @@ version="v.1.8.0"  # v.versión.día.mejora
 
 
     #Datos:
+source ./lib/datos.sh
+# Configs
 source ./infoAcceso/infoAdmin
 # idAlex=... #Id del admin
 # botToken=bot...
@@ -129,7 +141,6 @@ source ./infoAcceso/infoUsuarios
 # " > ${rutaInterno}/listaB
 
     #FUNCIONES
-source ./lib/datos.sh
 source ./lib/funcions.sh
 
 
@@ -439,12 +450,12 @@ for ((;;)); do
                     #Definimos ruta de descargas
                     if [[ "${texto%% *}" == "/yt" ]]; then
                         #Usamos ruta de descarga temporal"
-                        rutaGuardado="$(pwd)/temp/downyt"
+                        rutaGuardado="${rutaDescargaYTtemporal}"
                         #Borramos datos anteriores para no almacenar
                         rm -rf "$rutaGuardado/*"
                     else
                         #Usamos ruta de descarga persistente (definida en ./lib/datos)
-                        rutaGuardado=$rutaDescargaYoutube
+                        rutaGuardado="${rutaDescargaYTPermanente}"
                     fi
 
                     # Satisfacer dependencia downyt
