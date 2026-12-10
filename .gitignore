@@ -5,18 +5,15 @@
 
 # Informaciónpersonal #
 .dependencias
-contexto
-desarrollo
-img
 infoAcceso
-interno
+lib/datos.sh
+#######################
+
+# Funcionamiento int. #
 temp
-*.jpg
-*.png
-*.txt
 #######################
 
 # Desarrollo ##########
-todo.txt
+desarrollo
 .megaignore
 #######################
