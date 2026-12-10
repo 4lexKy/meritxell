@@ -41,29 +41,33 @@ colorAviso="\e[0;37;41m"
 
 
 
-    #Generar carpetas
-mkdir -p ./contexto
-mkdir -p ./img
-mkdir -p ./temp
-mkdir -p ./interno
-mkdir -p ./.dependencias
-
-    #Definir rutas de descarga
+    #Definir rutas
+rutaContexto="./contexto"
+rutaImagenes=="./img"
+rutaTemp="./temp"
+rutaInterno="./interno"
+rutaDependencias="./.dependencias"
 rutaDescargaYoutube="~/Descargas/downyt"
+    #Generar carpetas
+mkdir -p ${rutaContexto}
+mkdir -p ${rutaImagenes}
+mkdir -p ${rutaTemp}
+mkdir -p ${rutaInterno}
+mkdir -p ${rutaDependencias}
+# mkdir -p ${rutaDescargaYoutube} -> No, se genera sola cuando se necesite
 
 #   DISTRIBUCION DE CARPETAS
-# desarrollo
-# contexto
-# temp
-#   interno
-#       listaB
-#       listaBnueva
-#       listaN
-#       historial
-#   img
+# desarrollo - Ficheros de pruebas
+# lib - Librerías y datos
+# temp - Contiene datos eliminables
+#   contexto - Chats de los usuarios
 #       ...
-#   downloads
+#   interno - No se toca, info de la configuración actual
 #       ...
-#   docs
+#   img - Imagenes de los usuarios
 #       ...
-#   temp.temp
+#   downloads - Ficheros de los usuarios
+#       ...
+#   docs -Documentos de los usuarios
+#       ...
+#   temp.temp - última consulta al bot

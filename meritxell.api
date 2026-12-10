@@ -126,7 +126,7 @@ source ./infoAcceso/infoUsuarios
 #     Personas:
 # idTelegram NombreUsuario
 # ...
-# " > ./interno/listaB
+# " > ${rutaInterno}/listaB
 
     #FUNCIONES
 source ./lib/datos.sh
@@ -275,9 +275,9 @@ for ((;;)); do
         echo -e "Texto recibido >$texto<"
 
         #Guardando en historial
-        echo -e $(fecha)"\n\tAutor\n$nombre($idAutor)\n\tMensaje:\n$texto\n\n" >> ./interno/historial
+        echo -e $(fecha)"\n\tAutor\n$nombre($idAutor)\n\tMensaje:\n$texto\n\n" >> ${rutaInterno}/historial
         fecha $colorLinux
-        echo -e "Pregunta guardada en ./interno/historial"
+        echo -e "Pregunta guardada en ${rutaInterno}/historial"
 
             #Gestión de usuarios
         #Comprobamos que el id esté en la lista blanca.
@@ -292,12 +292,12 @@ for ((;;)); do
             echo "Confirmado remitente: $nombre ($idAutor)"
 
             #Carga del contexto
-            if [[ -e "./contexto/ctxt$idAutor.txt" ]]; then
-                contexto=$(cat "./contexto/ctxt$idAutor.txt")
+            if [[ -e "${rutaContexto}/ctxt$idAutor.txt" ]]; then
+                contexto=$(cat "${rutaContexto}/ctxt$idAutor.txt")
             else
                 fecha $colorLinux
                 echo "Nuevo Usuario (sin registro previo)"
-                > ./contexto/ctxt$idAutor.txt
+                > ${rutaContexto}/ctxt$idAutor.txt
                 respuestaIa="Sembla que no hem parlat mai. Sols tenim un contex, per borrar-lo usa /clear ."
                 enviarMensajeSinCitar "$botToken" "$chatOrigen" "$respuestaIa"
             fi
@@ -388,7 +388,7 @@ for ((;;)); do
                     ;;
                 /clear)
                     contexto=""
-                    > "./contexto/ctxt$idAutor.txt"
+                    > "${rutaContexto}/ctxt$idAutor.txt"
                     respuestaIa="Context de $nombre($idAutor) borrat"
                     ;;
                 /run*)
@@ -435,7 +435,7 @@ for ((;;)); do
                     pidEscribiendo=$!
 
                     #Definimos ruta del descargador
-                    downytRuta="./.dependencias/downyt/downyt"
+                    downytRuta="${rutaDependencias}/downyt/downyt"
                     #Definimos ruta de descargas
                     if [[ "${texto%% *}" == "/yt" ]]; then
                         #Usamos ruta de descarga temporal"
@@ -452,13 +452,13 @@ for ((;;)); do
                         #Existeix però no és un directori
                         rm -rf $(dirname $downytRuta)
                         ( #descargamos downyt
-                        cd ./.dependencias
+                        cd ${rutaDependencias}
                         git clone https://github.com/4lexKy/downyt
                         )
                     elif [[ ! -e $(dirname $downytRuta) ]]; then
                         #Si no existe la carpeta de downyt, descargamos downyt
                         (
-                        cd ./.dependencias
+                        cd ${rutaDependencias}
                         git clone https://github.com/4lexKy/downyt
                         )
                     fi #Si existeix carpeta no fem res
@@ -554,7 +554,7 @@ for ((;;)); do
                     echo $rutaArchivo
 
                     #Transformar a PDF
-                    pdfGenerado="./temp/"
+                    pdfGenerado="${rutaTemp}/"
                     libreoffice --headless --convert-to pdf --outdir $pdfGenerado $rutaArchivo
 
                     #Enviar PDF
@@ -633,7 +633,7 @@ for ((;;)); do
                     respuestaIa="Hecho"
                     ;;
                 /last)
-                    respuestaIa=$(cat ./temp/temp.temp)
+                    respuestaIa=$(cat ${rutaTemp}/temp.temp)
                     ;;
                 /apagar)
                     if [[  "$idAutor" == "$idAlex" ]]; then
@@ -656,7 +656,7 @@ for ((;;)); do
                 /reset)
                     if [[  "$idAutor" == "$idAlex" ]]; then
                         #Borramos todos los registros y archivos temporales
-                        rm -rf ./contexto ./img ./interno ./temp
+                        rm -rf ${rutaContexto} ${rutaImagenes} ${rutaInterno} ${rutaTemp}
 
                         #Creamos nueva instancia (la anterior se autodestruirá)
                         segundoPlano ./meritxell.api
@@ -723,8 +723,8 @@ for ((;;)); do
             echo "Mensaje enviado"
 
             #Guardamos última consulta
-            echo -e "\n\tPREGUNTA:\n$texto" > ./temp/temp.temp
-            echo -e "\n\n\tRESPUESTA:\n$respuestaIa\n\n ### fin ###" >> ./temp/temp.temp
+            echo -e "\n\tPREGUNTA:\n$texto" > ${rutaTemp}/temp.temp
+            echo -e "\n\n\tRESPUESTA:\n$respuestaIa\n\n ### fin ###" >> ${rutaTemp}/temp.temp
 
             #Vaciamos la variable para evitar errores
             respuestaIa=""
@@ -733,12 +733,12 @@ for ((;;)); do
             if [ "$texto" = "canibal" ]; then
                 fecha $colorAviso
                 echo "Usuario aceptado temporalmente>$idAutor< >$nombre< >$apellido<"
-                echo "$idAutor $nombre $(fecha)" >> ./interno/listaB
-                echo "$idAutor $nombre $(fecha)" >> ./interno/listaBnueva
+                echo "$idAutor $nombre $(fecha)" >> ${rutaInterno}/listaB
+                echo "$idAutor $nombre $(fecha)" >> ${rutaInterno}/listaBnueva
             else
                 fecha $colorAviso
                 echo "Usuario sin identificar >$idAutor< >$nombre< >$apellido<"
-                echo "Usuario sin identificar >$idAutor< >$nombre< >$apellido<" >> ./interno/listaN
+                echo "Usuario sin identificar >$idAutor< >$nombre< >$apellido<" >> ${rutaInterno}/listaN
             fi
         fi
     else

@@ -28,7 +28,7 @@ function caseQR()  #ARGs: - $respuestaIa (no es necesario pasar nada, es una glo
     pidEscribiendo=$!
 
     #Generando código QR
-    rutaQR="./temp/qr.png"
+    rutaQR="${rutaTemp}/qr.png"
     qrencode -o $rutaQR "${texto#* }" -s 25
 
     #Enviando Código
@@ -155,7 +155,7 @@ function enListaBlanca()  #ARGs: $idAutor $chatOrigen
         if [[ "$chatOrigen" == "$idUsuario" ]]; then #Si es un grupo conocido
             autorizado=1
         fi
-    done < ./interno/listaB
+    done < ${rutaInterno}/listaB
 
     if [[ "$autorizado" == "1" ]]; then #Si es un grupo conocido
         return 1
@@ -203,7 +203,7 @@ function descargarFichero()  #ARGs: $idFichero $botToken $idAutor
     #Extraemos el nombre original
 #     nomFich=$(echo "$varJson" | jq -r '.result.file_name')
     #Generamos nombre del fichero
-    nomFich="./temp/$idAutor$(fecha)$nomFich"
+    nomFich="${rutaTemp}/$idAutor$(fecha)$nomFich"
     #Descargamos el fichero
     curl -s "https://api.telegram.org/file/$botToken/$rutaFich" -o "$nomFich"
 
@@ -222,7 +222,7 @@ function descargarImagen()  #ARGs: $idImagen $botToken $idAutor
     #Extraemos ruta de la imagen
     rutaImg=$(echo "$varJson" | jq -r '.result.file_path')
     #Generamos nombre de la imagen
-    nomImg="./img/$idAutor$(fecha).png"
+    nomImg="${rutaImagenes}/$idAutor$(fecha).png"
     #Descargamos la image
     curl -s "https://api.telegram.org/file/$botToken/$rutaImg" -o "$nomImg"
 
@@ -243,10 +243,10 @@ function llamadaModelo()  #ARGs: $colorOllama $modelo $contexto $texto $botToken
     fecha $colorOllama >&2
     echo "Llamando al modelo..." >&2
 
-    echo "{ \"model\": \"$modelo\", \"messages\": [$contexto{\"role\":\"user\",\"content\":\"$texto\"}], \"stream\": false}" > "./temp/consulta$idAutor.temp"
+    echo "{ \"model\": \"$modelo\", \"messages\": [$contexto{\"role\":\"user\",\"content\":\"$texto\"}], \"stream\": false}" > "${rutaTemp}/consulta$idAutor.temp"
 
     #Modelo con contexto en segundo plano
-    exec 3< <(curl -s -X POST http://localhost:11434/api/chat -H "Content-Type: application/json" -d @"./temp/consulta$idAutor.temp" )
+    exec 3< <(curl -s -X POST http://localhost:11434/api/chat -H "Content-Type: application/json" -d @"${rutaTemp}/consulta$idAutor.temp" )
     pidIA=$!
 
     #Modelo con contexto en segundo plano ( contexto sin imagenes )
@@ -265,7 +265,7 @@ function llamadaModelo()  #ARGs: $colorOllama $modelo $contexto $texto $botToken
     echo >&2
     respuestaIa=$(cat <&3)                  #Leemos descriptor
     exec 3<&-                               #Eliminamos descriptor
-    rm -f "./temp/consulta$idAutor.temp"    #Eliminamos el archivo temporal
+    rm -f "${rutaTemp}/consulta$idAutor.temp"    #Eliminamos el archivo temporal
 
     #Extraigo texto de respuesta
     respuestaIa=$(echo $respuestaIa | jq -r '.message.content')
@@ -310,10 +310,10 @@ function llamadaModeloImagen()  #ARGs: $colorOllama $modelo $contexto $comentari
     img=$(base64 < $rutaImagen | tr -d '\n')
 
     #Creamos consulta con contexto e imagen adjunta
-    echo "{ \"model\": \"$modelo\", \"messages\": [$contexto{\"role\":\"user\",\"content\":\"$comentarioFoto\",\"images\": [\"$img\"]}], \"stream\": false}" > "./temp/img$idAutor.temp"
+    echo "{ \"model\": \"$modelo\", \"messages\": [$contexto{\"role\":\"user\",\"content\":\"$comentarioFoto\",\"images\": [\"$img\"]}], \"stream\": false}" > "${rutaTemp}/img$idAutor.temp"
 
     #Modelo con contexto en segundo plano
-    exec 3< <(curl -s -X POST http://localhost:11434/api/chat -H "Content-Type: application/json" -d @"./temp/img$idAutor.temp" )
+    exec 3< <(curl -s -X POST http://localhost:11434/api/chat -H "Content-Type: application/json" -d @"${rutaTemp}/img$idAutor.temp" )
     pidIA=$!
 
     #Informamos de que está pensando en segundo plano
@@ -328,7 +328,7 @@ function llamadaModeloImagen()  #ARGs: $colorOllama $modelo $contexto $comentari
     echo >&2
     respuestaIa=$(cat <&3)          #Leemos descriptor
     exec 3<&-                       #Eliminamos descriptor
-    rm -f "./temp/img$idAutor.temp" #Eliminamos el archivo temporal
+    rm -f "${rutaTemp}/img$idAutor.temp" #Eliminamos el archivo temporal
 
 
     #Extraigo texto de respuesta
