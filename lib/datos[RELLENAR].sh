@@ -54,13 +54,13 @@ rutaInterno="${rutaTemp}/interno"
 rutaImagenes="${rutaTemp}/img"
 rutaDependencias="$(dirname $0)/.dependencias"
     #Generar carpetas
-mkdir -p ${rutaTemp}
-mkdir -p ${rutaContexto}
-mkdir -p ${rutaInterno}
-mkdir -p ${rutaImagenes}
-mkdir -p ${rutaDependencias}
-# mkdir -p ${rutaDescargaYTPermanente} -> No, se genera sola cuando se necesite
-# mkdir -p ${rutaDescargaYTtemporal} -> No, se genera sola cuando se necesite
+mkdir -p "${rutaTemp}"
+mkdir -p "${rutaContexto}"
+mkdir -p "${rutaInterno}"
+mkdir -p "${rutaImagenes}"
+mkdir -p "${rutaDependencias}"
+# mkdir -p "${rutaDescargaYTPermanente}" -> No, se genera sola cuando se necesite
+# mkdir -p "${rutaDescargaYTtemporal}" -> No, se genera sola cuando se necesite
 
 #   DISTRIBUCION DE CARPETAS
 # infoAcceso - Datos de usuarios y tokens
