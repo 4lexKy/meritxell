@@ -192,7 +192,7 @@ respuestaIa=$(fecha)"La API *meritxell.api* $version 🟢 activada desde $(hostn
 respuestaEsc=$(escape_md "$respuestaIa")
 
 #Para que muestre todo se usa esto, sin el parse markdown, pero también hace que telegram no muestre
-#curl -s -X POST https://api.telegram.org/$botToken/sendMessage -H "Content-Type: application/json" -d "{\"chat_id\":\"-4996150704\",\"text\":\"$respuestaIa\"}" > /dev/null #El ! hay que escaparlo
+# curl -s -X POST https://api.telegram.org/$botToken/sendMessage -H "Content-Type: application/json" -d "{\"chat_id\":\"$idChatEstadisticas\",\"text\":\"$respuestaIa\"}" > /dev/null #El ! hay que escaparlo
 enviarMensajeSinCitar "$botToken" "$idChatEstadisticas" "$respuestaIa"
 
 respuestaIa=""
@@ -767,7 +767,7 @@ done
 #           "is_bot": false,
 #           "first_name": "Alex",
 #           "last_name": "Ky",
-#           "language_code": "ca"
+#           "language_code": "language_code"
 #         },
 #         "chat": {
 #           "id": idUsuario,
