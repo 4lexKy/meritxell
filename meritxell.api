@@ -277,7 +277,7 @@ for ((;;)); do
         echo -e "Texto recibido >$texto<"
 
         #Guardando en historial
-        echo -e $(fecha)"\n\tAutor\n$nombre($idAutor)\n\tMensaje:\n$texto\n\n" >> ${rutaInterno}/historial
+        echo -e $(fecha)"\n\tAutor\n$nombre($idAutor)\n\tMensaje:\n$texto\n\n" >> "${rutaInterno}/historial"
         fecha $colorLinux
         echo -e "Pregunta guardada en ${rutaInterno}/historial"
 
@@ -299,7 +299,7 @@ for ((;;)); do
             else
                 fecha $colorLinux
                 echo "Nuevo Usuario (sin registro previo)"
-                > ${rutaContexto}/ctxt$idAutor.txt
+                > "${rutaContexto}/ctxt$idAutor.txt"
                 respuestaIa="Sembla que no hem parlat mai. Sols tenim un contex, per borrar-lo usa /clear ."
                 enviarMensajeSinCitar "$botToken" "$chatOrigen" "$respuestaIa"
             fi
@@ -450,17 +450,17 @@ for ((;;)); do
                     fi
 
                     # Satisfacer dependencia downyt
-                    if [[ -e $(dirname $downytRuta) && ! -d $(dirname $downytRuta) ]]; then
+                    if [[ -e $(dirname "$downytRuta") && ! -d $(dirname "$downytRuta") ]]; then
                         #Existeix però no és un directori
-                        rm -rf $(dirname $downytRuta)
+                        rm -rf $(dirname "$downytRuta")
                         ( #descargamos downyt
-                        cd ${rutaDependencias}
+                        cd "${rutaDependencias}"
                         git clone https://github.com/4lexKy/downyt
                         )
-                    elif [[ ! -e $(dirname $downytRuta) ]]; then
+                    elif [[ ! -e $(dirname "$downytRuta") ]]; then
                         #Si no existe la carpeta de downyt, descargamos downyt
                         (
-                        cd ${rutaDependencias}
+                        cd "${rutaDependencias}"
                         git clone https://github.com/4lexKy/downyt
                         )
                     fi #Si existeix carpeta no fem res
@@ -480,7 +480,7 @@ for ((;;)); do
                         # Obtenemos el nombre de audio y video
                         ficheroAenviarA=-1
                         ficheroAenviarV=-1
-                        ficheroAenviarA=$( $downytRuta "-n" "-a" "$urlYT")
+                        ficheroAenviarA=$( "$downytRuta" "-n" "-a" "$urlYT")
                         auxTema=$(dirname "$ficheroAenviarA")
                         auxArtista=$auxTema
                         auxTema=$(basename "$auxTema")
@@ -488,7 +488,7 @@ for ((;;)); do
                         auxArtista=$(basename "$auxArtista")
                         ficheroAenviarA="${auxArtista}/${auxTema}/$(basename "$ficheroAenviarA")"
 
-                        ficheroAenviarV=$( $downytRuta "-n" "-v" "A" "$urlYT")
+                        ficheroAenviarV=$( "$downytRuta" "-n" "-v" "A" "$urlYT")
                         auxTema=$(dirname "$ficheroAenviarV")
                         auxArtista=$auxTema
                         auxTema=$(basename "$auxTema")
@@ -502,10 +502,10 @@ for ((;;)); do
                         #Si el comando es /yt se envia de vuelta el archivo
                         if [[ "${texto%% *}" == "/yt" ]]; then # el cas /ytp será el else
                             #Eliminamos los archivos anteriores para que no ocupen
-                            rm -rf $rutaGuardado/*
+                            rm -rf "$rutaGuardado/*"
                             #Descarga para enviar al chat
-                            $downytRuta -p "$rutaGuardado" -a   "$urlYT" #Solo audio
-                            $downytRuta -p "$rutaGuardado" -v a "$urlYT" #Vídeo 1080p-AV1
+                            "$downytRuta" -p "$rutaGuardado" -a   "$urlYT" #Solo audio
+                            "$downytRuta" -p "$rutaGuardado" -v a "$urlYT" #Vídeo 1080p-AV1
                             #Enviamos
                             respuestaIa=""
                             if [ "$ficheroAenviarA" != "-1" ]; then
@@ -533,10 +533,10 @@ for ((;;)); do
                             #Solo el admin puede usar este comando
                             if [[  "$idAutor" == "$idAdmin" ]]; then
                                 #Solo descargamos
-                                $downytRuta -p "$rutaGuardado" -a   "$urlYT" #Solo audio
-                                $downytRuta -p "$rutaGuardado" -v a "$urlYT" #Vídeo 1080p-AV1
-                                $downytRuta -p "$rutaGuardado" -v b "$urlYT" #Vídeo 1080p-MaxBitrate
-                                $downytRuta -p "$rutaGuardado" -v c "$urlYT" #Vídeo max
+                                "$downytRuta" -p "$rutaGuardado" -a   "$urlYT" #Solo audio
+                                "$downytRuta" -p "$rutaGuardado" -v a "$urlYT" #Vídeo 1080p-AV1
+                                "$downytRuta" -p "$rutaGuardado" -v b "$urlYT" #Vídeo 1080p-MaxBitrate
+                                "$downytRuta" -p "$rutaGuardado" -v c "$urlYT" #Vídeo max
                                 respuestaIa="Descarga completada :)"
                             else
                                 respuestaIa="Sols l'administrador pot usar aquesta opció."
@@ -553,11 +553,11 @@ for ((;;)); do
 
                     #Descarrgar el fitxer HHHHHHHHHHHHHHHHHHHHHHProblemes per a descarregar fitxers i text
                     rutaArchivo=$(descargarFichero $idFichero $botToken $idAutor)
-                    echo $rutaArchivo
+                    echo "$rutaArchivo"
 
                     #Transformar a PDF
                     pdfGenerado="${rutaTemp}/"
-                    libreoffice --headless --convert-to pdf --outdir $pdfGenerado $rutaArchivo
+                    libreoffice --headless --convert-to pdf --outdir "$pdfGenerado" "$rutaArchivo"
 
                     #Enviar PDF
                     ficheroAenvviar=$pdfGenerado
@@ -635,7 +635,7 @@ for ((;;)); do
                     respuestaIa="Hecho"
                     ;;
                 /last)
-                    respuestaIa=$(cat ${rutaTemp}/temp.temp)
+                    respuestaIa=$(cat "${rutaTemp}/temp.temp")
                     ;;
                 /apagar)
                     if [[  "$idAutor" == "$idAdmin" ]]; then
@@ -658,7 +658,7 @@ for ((;;)); do
                 /reset)
                     if [[  "$idAutor" == "$idAdmin" ]]; then
                         #Borramos todos los registros y archivos temporales
-                        rm -rf ${rutaContexto} ${rutaImagenes} ${rutaInterno} ${rutaTemp}
+                        rm -rf "${rutaContexto}" "${rutaImagenes}" "${rutaInterno}" "${rutaTemp}"
 
                         #Creamos nueva instancia (la anterior se autodestruirá)
                         segundoPlano ./meritxell.api
@@ -725,8 +725,8 @@ for ((;;)); do
             echo "Mensaje enviado"
 
             #Guardamos última consulta
-            echo -e "\n\tPREGUNTA:\n$texto" > ${rutaTemp}/temp.temp
-            echo -e "\n\n\tRESPUESTA:\n$respuestaIa\n\n ### fin ###" >> ${rutaTemp}/temp.temp
+            echo -e "\n\tPREGUNTA:\n$texto" > "${rutaTemp}/temp.temp"
+            echo -e "\n\n\tRESPUESTA:\n$respuestaIa\n\n ### fin ###" >> "${rutaTemp}/temp.temp"
 
             #Vaciamos la variable para evitar errores
             respuestaIa=""
@@ -735,12 +735,12 @@ for ((;;)); do
             if [ "$texto" = "canibal" ]; then
                 fecha $colorAviso
                 echo "Usuario aceptado temporalmente>$idAutor< >$nombre< >$apellido<"
-                echo "$idAutor $nombre $(fecha)" >> ${rutaInterno}/listaB
-                echo "$idAutor $nombre $(fecha)" >> ${rutaInterno}/listaBnueva
+                echo "$idAutor $nombre $(fecha)" >> "${rutaInterno}/listaB"
+                echo "$idAutor $nombre $(fecha)" >> "${rutaInterno}/listaBnueva"
             else
                 fecha $colorAviso
                 echo "Usuario sin identificar >$idAutor< >$nombre< >$apellido<"
-                echo "Usuario sin identificar >$idAutor< >$nombre< >$apellido<" >> ${rutaInterno}/listaN
+                echo "Usuario sin identificar >$idAutor< >$nombre< >$apellido<" >> "${rutaInterno}/listaN"
             fi
         fi
     else
