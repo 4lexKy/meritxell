@@ -29,7 +29,7 @@ function caseQR()  #ARGs: - $respuestaIa (no es necesario pasar nada, es una glo
 
     #Generando código QR
     rutaQR="${rutaTemp}/qr.png"
-    qrencode -o $rutaQR "${texto#* }" -s 25
+    qrencode -o "$rutaQR" "${texto#* }" -s 25
 
     #Enviando Código
     imagenAenviar="$rutaQR"
@@ -37,7 +37,7 @@ function caseQR()  #ARGs: - $respuestaIa (no es necesario pasar nada, es una glo
     textoInformativo+=${texto#* }
     enviarImagen "$botToken" "$chatOrigen" "$imagenAenviar" "$textoInformativo" "$idMensaje"
     respuestaIa=""
-    rm -f $rutaQR
+    rm -f "$rutaQR"
 
     #Gestion de los procesos en segundo plano
     kill "$pidEscribiendo" > /dev/null
@@ -155,7 +155,7 @@ function enListaBlanca()  #ARGs: $idAutor $chatOrigen
         if [[ "$chatOrigen" == "$idUsuario" ]]; then #Si es un grupo conocido
             autorizado=1
         fi
-    done < ${rutaInterno}/listaB
+    done < "${rutaInterno}/listaB"
 
     if [[ "$autorizado" == "1" ]]; then #Si es un grupo conocido
         return 1
@@ -307,7 +307,7 @@ function llamadaModeloImagen()  #ARGs: $colorOllama $modelo $contexto $comentari
     echo "Llamando al modelo..." >&2
 
     #Procesar imagen
-    img=$(base64 < $rutaImagen | tr -d '\n')
+    img=$(base64 < "$rutaImagen" | tr -d '\n')
 
     #Creamos consulta con contexto e imagen adjunta
     echo "{ \"model\": \"$modelo\", \"messages\": [$contexto{\"role\":\"user\",\"content\":\"$comentarioFoto\",\"images\": [\"$img\"]}], \"stream\": false}" > "${rutaTemp}/img$idAutor.temp"
