@@ -335,7 +335,8 @@ for ((;;)); do
                     respuestaIa+="\n"
                     respuestaIa+="*Útils:*\n"
                     respuestaIa+="/yt URL -> Descarga vídeo de YT i te'l envia\n"
-                    respuestaIa+="/ytn URL -> Descarga vídeo, sols admin.\n"
+                    respuestaIa+="/ytp URL -> Descarga vídeo, sols admin.\n"
+                    respuestaIa+="/ytpl URL -> Descarga llista, sols admin.\n"
                     respuestaIa+="/qr TEXT -> Genera un QR amb el text passat.\n"
                     respuestaIa+="\n"
                     respuestaIa+="*Us del chat I.A.:*\n"
@@ -431,7 +432,7 @@ for ((;;)); do
                     #Genera un qr y lo envía de vuelta
                     caseQR
                     ;;
-                /yt*|/ytp*)
+                /yt*|/ytp*|ytpl*)
                     #Informamos de que está trabajando el bot
                     mostrarEscribiendoInfinito "$botToken" "$chatOrigen" &
                     pidEscribiendo=$!
@@ -533,10 +534,23 @@ for ((;;)); do
                             #Solo el admin puede usar este comando
                             if [[  "$idAutor" == "$idAdmin" ]]; then
                                 #Solo descargamos
-                                "$downytRuta" -p "$rutaGuardado" -a   "$urlYT" #Solo audio
-                                "$downytRuta" -p "$rutaGuardado" -v a "$urlYT" #Vídeo 1080p-AV1
-                                "$downytRuta" -p "$rutaGuardado" -v b "$urlYT" #Vídeo 1080p-MaxBitrate
-                                "$downytRuta" -p "$rutaGuardado" -v c "$urlYT" #Vídeo max
+                                if [[ "${texto%% *}" == "/ytp" ]]; then
+                                    # Descarga solo el vídeo
+                                    "$downytRuta" -p "$rutaGuardado" -a   "$urlYT" #Solo audio
+                                    "$downytRuta" -p "$rutaGuardado" -v a "$urlYT" #Vídeo 1080p-AV1
+                                    "$downytRuta" -p "$rutaGuardado" -v b "$urlYT" #Vídeo 1080p-MaxBitrate
+                                    "$downytRuta" -p "$rutaGuardado" -v c "$urlYT" #Vídeo max
+                                    "$downytRuta" -p "$rutaGuardado" -m   "$urlYT" #Miniatura
+                                    "$downytRuta" -p "$rutaGuardado" -d   "$urlYT" #Descripción + fecha + enlace
+                                else
+                                    # /ytpl -> Descarga la lista de reproducción entera
+                                    "$downytRuta" -p "$rutaGuardado" -l -a   "$urlYT" #Solo audio
+                                    "$downytRuta" -p "$rutaGuardado" -l -v a "$urlYT" #Vídeo 1080p-AV1
+                                    "$downytRuta" -p "$rutaGuardado" -l -v b "$urlYT" #Vídeo 1080p-MaxBitrate
+                                    "$downytRuta" -p "$rutaGuardado" -l -v c "$urlYT" #Vídeo max
+                                    "$downytRuta" -p "$rutaGuardado" -l -m   "$urlYT" #Miniatura
+                                    "$downytRuta" -p "$rutaGuardado" -l -d   "$urlYT" #Descripción + fecha + enlace
+                                fi
                                 respuestaIa="Descarga completada :)"
                             else
                                 respuestaIa="Sols l'administrador pot usar aquesta opció."
