@@ -55,7 +55,7 @@ Probado en:
 
 ---
 ## Uso
-Antes de su uso de debe
+Antes de su uso se debe
 - Rellenar código con el número de cuenta del administrador (./infoAcceso)
 - Rellenar los usuarios permitidos (./infoAcceso/infoUsuarios)
 - Rellenar lineas marcadas en configuración (./lib/datos[RELLENAR].sh)
