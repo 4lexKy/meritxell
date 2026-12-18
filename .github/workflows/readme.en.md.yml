@@ -1,0 +1,22 @@
+name: Translate README.md (es) to README.en.md (en-GB)
+
+on:
+  push:
+    branches: [main, master]
+    paths:
+      - 'README.md'
+
+permissions:
+  contents: write
+  
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      
+      # ISO Langusge Codes: https://cloud.google.com/translate/docs/languages  
+      - name: Adding README - English (GB)
+        uses: dephraiim/translate-readme@v1
+        with:
+          LANG: en-GB
