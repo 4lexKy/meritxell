@@ -12,6 +12,7 @@ permissions:
 jobs:
   translate:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -21,51 +22,31 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Install Argos Translate
-        run: pip install argostranslate
-
-      - name: Generate English translation
+      - name: Install linguonnx
         run: |
-          python - <<'EOF'
-          import argostranslate.package, argostranslate.translate
-          import torch
+          python -m pip install --upgrade pip
+          python -m pip install linguonnx
 
-          # PyTorch >= 2.6 carrega amb weights_only=True per defecte, i els
-          # models de l'índex oficial d'Argos estan en format antic de pickle.
-          # Els fitxers venen de l'índex oficial (font de confiança), així que
-          # forcem weights_only=False només per a este run.
-          _original_torch_load = torch.load
-          def _torch_load_trusted(*args, **kwargs):
-              kwargs["weights_only"] = False
-              return _original_torch_load(*args, **kwargs)
-          torch.load = _torch_load_trusted
+      - name: Translate README from Spanish to English
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from linguonnx import load_translator
 
-          FROM, TO = "es", "en"  # codis ISO 639-1, com els de l'índex d'Argos
+          source = Path("README.md")
+          destination = Path("README.en.md")
 
-          argostranslate.package.update_package_index()
-          available = argostranslate.package.get_available_packages()
-          print(f"{len(available)} paquets disponibles a l'índex")
+          text = source.read_text(encoding="utf-8")
+          translator = load_translator()
 
-          matches = [
-              p for p in available if p.from_code == FROM and p.to_code == TO
-          ]
-          if not matches:
-              pairs = sorted({(p.from_code, p.to_code) for p in available})
-              related = [f"{a}->{b}" for a, b in pairs if FROM in (a, b)]
-              raise SystemExit(
-                  f"Cap paquet {FROM}->{TO} a l'índex. "
-                  f"Parelles relacionades: {related or 'cap (índex buit?)'}"
-              )
-          argostranslate.package.install_from_path(matches[0].download())
+          route = translator.route("es", "en")
+          print("Translation route:", route.model_ids)
 
-          with open("README.md", encoding="utf-8") as f:
-              text = f.read()
+          translated = translator.translate(text, src="es", tgt="en")
+          destination.write_text(translated, encoding="utf-8")
 
-          out = argostranslate.translate.translate(text, FROM, TO)
-
-          with open("README.en.md", "w", encoding="utf-8") as f:
-              f.write(out)
-          EOF
+          print(f"Translation written to {destination}")
+          PY
 
       - name: Commit if changed
         run: |
