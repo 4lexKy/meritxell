@@ -28,6 +28,17 @@ jobs:
         run: |
           python - <<'EOF'
           import argostranslate.package, argostranslate.translate
+          import torch
+
+          # PyTorch >= 2.6 carrega amb weights_only=True per defecte, i els
+          # models de l'índex oficial d'Argos estan en format antic de pickle.
+          # Els fitxers venen de l'índex oficial (font de confiança), així que
+          # forcem weights_only=False només per a este run.
+          _original_torch_load = torch.load
+          def _torch_load_trusted(*args, **kwargs):
+              kwargs["weights_only"] = False
+              return _original_torch_load(*args, **kwargs)
+          torch.load = _torch_load_trusted
 
           FROM, TO = "es", "en"  # codis ISO 639-1, com els de l'índex d'Argos
 
