@@ -29,18 +29,28 @@ jobs:
           python - <<'EOF'
           import argostranslate.package, argostranslate.translate
 
+          FROM, TO = "es", "en"  # codis ISO 639-1, com els de l'índex d'Argos
+
           argostranslate.package.update_package_index()
-          pkg = next(
-              p
-              for p in argostranslate.package.get_available_packages()
-              if p.from_code == "spa" and p.to_code == "eng"
-          )
-          argostranslate.package.install_from_path(pkg.download())
+          available = argostranslate.package.get_available_packages()
+          print(f"{len(available)} paquets disponibles a l'índex")
+
+          matches = [
+              p for p in available if p.from_code == FROM and p.to_code == TO
+          ]
+          if not matches:
+              pairs = sorted({(p.from_code, p.to_code) for p in available})
+              related = [f"{a}->{b}" for a, b in pairs if FROM in (a, b)]
+              raise SystemExit(
+                  f"Cap paquet {FROM}->{TO} a l'índex. "
+                  f"Parelles relacionades: {related or 'cap (índex buit?)'}"
+              )
+          argostranslate.package.install_from_path(matches[0].download())
 
           with open("README.md", encoding="utf-8") as f:
               text = f.read()
 
-          out = argostranslate.translate.translate(text, "spa", "eng")
+          out = argostranslate.translate.translate(text, FROM, TO)
 
           with open("README.en.md", "w", encoding="utf-8") as f:
               f.write(out)
