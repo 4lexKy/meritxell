@@ -20,4 +20,4 @@ jobs:
       - name: Adding README - English (GB)
         uses: dephraiim/translate-readme@v1
         with:
-          LANG: en-GB
+          LANG: en
