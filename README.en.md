@@ -1,7 +1,9 @@
 [Version 0.7.3]: #
 # meritxell - Bot of Telegram with utilities and chat of ia
 
-Meritxell is a telegram bot that allows the use of several useful tools such as qr generators, Word to pdf, Writer to pdf or a YouTube video downloader. In addition it is a chat of ia that uses local models with connection to the Ollama api.-
+[English version] (README.en.md)
+
+Meritxell is a telegram bot that allows the use of several useful tools such as qr generators, Word to pdf, Writer to pdf or a YouTube video downloader. It is also an ia chat that uses local models with connection to the Ollama api.
 
 -...
 ## Project status
@@ -57,7 +59,7 @@ Tested at:
 ## Use
 Before use should be
 - Fill code with administrator account number (./infoAccess)
-- Fill allowed users (./infoAccess/infoUsers)
+- Fill in allowed users (./infoAccess/infoUsers)
 - Fill lines marked in configuration (./lib/data[RELLENAR].sh)
 - Correct the name ./lib/data[RELLENAR].sh -> ./lib/data.sh
 - Satisfying external dependencies (first lines of meritxell.api)
